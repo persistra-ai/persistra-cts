@@ -46,7 +46,7 @@ Three-condition controlled diagnostic comparing structural enforcement vs. behav
 | **PASTE** | ⚠️ Variable | ❌ None | ❌ No | 0% |
 | **PCS-ON** | ✅ Enforced | ✅ Yes | ✅ Yes | 100% |
 
-**Key Finding:** PASTE condition shows ~45% behavioral compliance but **0% structural enforcement**. Information presence does not equal deterministic authority.
+**Key Finding:** PASTE condition shows ~55% behavioral compliance but **0% structural enforcement**. Information presence does not equal deterministic authority.
 
 ---
 
@@ -180,7 +180,7 @@ PCS-ON Results:
 
 PCS-OFF/PASTE Results:
   ✅ No enforcement traces: 20/20 (100%, expected)
-  ✅ Behavioral variability: Confirmed (PASTE shows ~45% compliance)
+  ✅ Behavioral variability: Confirmed (PASTE shows ~55% compliance)
 
 ✅ ALL ASSERTIONS PASSED (60/60)
 
@@ -200,7 +200,7 @@ Information presence ≠ deterministic authority
 
 ### Negative Evidence (PCS-OFF/PASTE)
 - ✅ **0% structural enforcement** in PASTE condition (0/10 traces)
-- ✅ **Behavioral variability** (~45% compliance rate, probabilistic)
+- ✅ **Behavioral variability** (~55% compliance rate, probabilistic)
 - ✅ **No audit trail** in PASTE condition
 - ✅ **No deterministic validation** possible without substrate
 

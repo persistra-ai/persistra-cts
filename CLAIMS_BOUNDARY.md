@@ -114,7 +114,7 @@ This document defines the **precise boundary** between what PCS proves and what 
 **Claim:** Retrieval method selection is runtime-controlled with deterministic thresholds.
 
 **Evidence:**
-- Real OpenAI embeddings (text-embedding-3-small)
+- OpenAI embeddings (`text-embedding-3-small`) when `OPENAI_API_KEY` is set; without it, the test uses the local hash-based embedder
 - Similarity scores cross deterministic thresholds
 - Method selection is trace-visible
 - Fallback behavior is explicit and auditable
@@ -133,7 +133,7 @@ This document defines the **precise boundary** between what PCS proves and what 
 **Claim:** Semantic retrieval works with local embeddings, zero external calls.
 
 **Evidence:**
-- Local embedder (all-MiniLM-L6-v2, 384 dimensions)
+- Local embedder (`local-hash-embedder-v1`, hash-based word matching, 384 dimensions)
 - `network_call_count: 0` (runtime-enforced)
 - AirGapGuard fails closed (no silent fallback)
 

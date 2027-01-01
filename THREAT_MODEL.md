@@ -132,7 +132,7 @@ If semantic retrieval depends on external services, the system is vulnerable to:
 **Semantic retrieval works with local embeddings, zero external calls.**
 
 **Mechanism:**
-1. Local embedder (all-MiniLM-L6-v2, 384 dimensions)
+1. Local embedder (`local-hash-embedder-v1`, hash-based word matching, 384 dimensions)
 2. AirGapGuard enforces zero external calls
 3. Network call counter verified in trace
 4. Fail-closed: error if external call attempted

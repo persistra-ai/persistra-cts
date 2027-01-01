@@ -153,7 +153,7 @@ For architectural scope, see [IMPLEMENTATION_SCOPE.md](IMPLEMENTATION_SCOPE.md).
 - Phase 2: Semantic OFF - State-layer only, no similarity fields
 - Phase 3: Auto Fallback - Threshold too high, explicit fallback trace
 
-**Evidence:** Real OpenAI embeddings, deterministic threshold governance
+**Evidence:** OpenAI embeddings (`text-embedding-3-small`) when `OPENAI_API_KEY` is set; without it, the test uses the local hash-based embedder. Deterministic threshold governance
 
 **Foundation for:** Distributed memory graphs (federated semantic retrieval)
 
@@ -179,7 +179,7 @@ For architectural scope, see [IMPLEMENTATION_SCOPE.md](IMPLEMENTATION_SCOPE.md).
 **Results:** 18/18 assertions passing (3 phases)
 - Zero external embedding API calls (runtime-enforced)
 - AirGapGuard fails closed (no silent fallback)
-- Local embedder (all-MiniLM-L6-v2, 384 dimensions)
+- Local embedder (`local-hash-embedder-v1`, hash-based word matching, 384 dimensions)
 
 **Evidence:** `network_call_count: 0`, `embedder_mode: "local"`
 
@@ -190,8 +190,9 @@ For architectural scope, see [IMPLEMENTATION_SCOPE.md](IMPLEMENTATION_SCOPE.md).
 **Claim:** Semantic continuity is preserved across backend changes through substrate-resident state and external normalization
 
 **Results:** 15/15 assertions passing (3 phases)
-- Phase 1: OpenAI backend (1536 dimensions) - establish state
-- Phase 2: Switch to Local backend (384 dimensions) - automatic detection
+- Uses mock backends in place of OpenAI and the local embedder
+- Phase 1: Mock OpenAI backend (1536 dimensions) - establish state
+- Phase 2: Switch to mock local backend (384 dimensions) - automatic detection
 - Phase 3: Continuity verification - retrieval ranking preserved
 
 **Evidence:**
