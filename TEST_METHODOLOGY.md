@@ -287,7 +287,7 @@ Semantic backend switching with continuity preservation
 Validate that semantic continuity is preserved across backend changes through substrate-resident state and external normalization
 
 ### Test Design
-15 assertions across 3 phases: (1) OpenAI backend establishment with 1536 dimensions (A1-A4: 4 assertions), (2) Switch to Local backend with 384 dimensions and automatic detection (A5-A8: 4 assertions), (3) Continuity verification with retrieval ranking preservation (A9-A15: 7 assertions). Validates dimension normalization (1536 → 384) and zero workflow restart.
+15 assertions across 3 phases: (1) Mock OpenAI backend establishment with 1536 dimensions (A1-A4: 4 assertions), (2) Switch to mock local backend with 384 dimensions and automatic detection (A5-A8: 4 assertions), (3) Continuity verification with retrieval ranking preservation (A9-A15: 7 assertions). Validates dimension normalization (1536 → 384) and zero workflow restart.
 
 ### Key Evidence
 - `backendSwitchEvent.type`

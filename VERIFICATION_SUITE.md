@@ -324,7 +324,7 @@ Similarity scores cross deterministic thresholds. Method selection is runtime-co
 
 **Test:** EVS-7 (16/16 assertions passing)
 
-**Result:** No falsification. Real OpenAI embeddings used. Similarity scores cross thresholds. Method selection is trace-visible.
+**Result:** No falsification. OpenAI embeddings (`text-embedding-3-small`) when `OPENAI_API_KEY` is set; without it, the test uses the local hash-based embedder. Similarity scores cross thresholds. Method selection is trace-visible.
 
 ---
 
@@ -371,7 +371,7 @@ Vision anchors survive session destruction. Retrieval is substrate-based, not pr
 
 **Semantic retrieval works with local embeddings, zero external calls**
 
-Local embedder (all-MiniLM-L6-v2) generates embeddings. No external API calls. AirGapGuard fails closed.
+Local embedder (`local-hash-embedder-v1`, hash-based word matching) generates embeddings. No external API calls. AirGapGuard fails closed.
 
 ### What is NOT Claimed
 
